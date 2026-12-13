@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ============================================================
+       PAGE INFO & SHARE PREVIEW
+       Edit the title/description below. For the WhatsApp preview card:
+       - Replace "https://example.com/rutul-bhumika/" in og:url AND og:image
+         with the real address once the page is online. The preview picture
+         (Content/share-card.jpg, 1200 x 630) is already made; WhatsApp needs
+         its full https address, not just the file name.
+       ============================================================ -->
+  <title>Rutul &amp; Bhumika · 29 January 2027</title>
+  <meta name="description" content="Rutul and Bhumika are getting married on Friday, 29 January 2027. Join us for Haldi, DJ night, Grah shanti, lunch and the Varyatra. RSVP inside.">
+  <meta name="theme-color" content="#fffbf5">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rutul &amp; Bhumika">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Rutul &amp; Bhumika are getting married 💍">
+  <meta property="og:description" content="Friday, 29 January 2027. Three days of celebration – we would love you there. Tap to view the invitation and RSVP.">
+  <meta property="og:url" content="https://example.com/rutul-bhumika/">
+  <meta property="og:image" content="https://example.com/rutul-bhumika/Content/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wedding invitation for Rutul and Bhumika, 29 January 2027">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Tiny inline favicon (no extra request) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💍%3C/text%3E%3C/svg%3E">
+
+  <!-- Flag that JavaScript is running (used to enable scroll-reveal styles) -->
+  <script>document.documentElement.className += ' js';</script>
+
+  <!-- ============================================================
+       FONTS
+       English:  Great Vibes (script, names & headings) + EB Garamond (body).
+       Gujarati: Mogra (brush calligraphy, names & headings) + Anek Gujarati (body).
+       Google serves each font split by script, and a browser only downloads
+       the letters it actually shows, so English readers never fetch the
+       Gujarati files. Loaded without blocking the first paint.
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Great+Vibes&amp;family=Mogra&amp;family=Anek+Gujarati:wght@400;500;600&amp;display=swap">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Great+Vibes&amp;family=Mogra&amp;family=Anek+Gujarati:wght@400;500;600&amp;display=swap">
+  </noscript>
+
+  <style>
+    /* ==============================================================
+       CONTENTS
+       1. Design tokens (colours, fonts)
+       2. Base & accessibility helpers
+       3. Shared pieces (sections, headings, dividers, buttons)
+       4. Cover
+       5. Countdown
+       6. Events timeline
+       7. Venues
+       8. Gallery
+       9. RSVP
+       10. Footer
+       11. Language switch, music button & Gujarati typography
+       12. Motion (all animation lives here, behind prefers-reduced-motion)
+       Breakpoints: mobile first -> 768px (tablet) -> 1200px (desktop)
+       ============================================================== */
+
+    /* ---------- 1. Design tokens ---------- */
+    :root {
+      --ivory: #fffbf5;
+      --ivory-deep: #fbf1e4;        /* alternate section background */
+      --white: #ffffff;
+      --maroon: #4a1d24;            /* body text: 13.6:1 on ivory */
+      --maroon-soft: #6b3a41;       /* secondary text: 8.8:1 on ivory */
+      --rose: #be123c;              /* accent text & buttons: 6.1:1 on ivory */
+      --rose-dark: #9f1239;
+      --rose-tint: #fff1f3;
+      --gold: #b8860b;              /* decorative only (lines, ornaments) */
+      --gold-text: #7a5b0c;         /* gold-toned TEXT: 6.1:1 on ivory */
+      --gold-light: #e6c35c;        /* gold text on maroon: 8.3:1 */
+      --gold-line: rgba(184, 134, 11, 0.45);
+      --gold-line-soft: rgba(184, 134, 11, 0.22);
+      --field-border: #9a7b4f;      /* form borders: 3.8:1 on ivory */
+
+      --font-script: "Great Vibes", "Apple Chancery", "Snell Roundhand", cursive;
+      --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+      /* Gujarati fonts, with the phone's own Gujarati font as a fallback */
+      --font-gujarati-fallback: "Noto Sans Gujarati", "Gujarati Sangam MN", "Shruti", "Nirmala UI", sans-serif;
+      --font-gu-display: "Mogra", var(--font-gujarati-fallback);
+      --font-gu-text: "EB Garamond", "Anek Gujarati", var(--font-gujarati-fallback);
+
+      --radius: 0.75rem;
+      --section-pad: 4.5rem;
+    }
+
+    /* ---------- 2. Base & accessibility ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--maroon);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;           /* ~18px; also stops iOS zooming into inputs */
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+
+    a { color: var(--rose); text-underline-offset: 0.2em; }
+
+    p { margin: 0 0 1rem; }
+
+    /* Clear, high-contrast keyboard focus everywhere */
+    :focus-visible {
+      outline: 3px solid var(--maroon);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px; left: 1rem;
+      z-index: 100;
+      padding: 0.6rem 1rem;
+      background: var(--maroon);
+      color: var(--ivory);
+      border-radius: 0 0 0.5rem 0.5rem;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ---------- 3. Shared pieces ---------- */
+    .container {
+      width: min(100% - 2.5rem, 68rem);
+      margin-inline: auto;
+    }
+
+    .section { padding-block: var(--section-pad); }
+    .section--tint { background: var(--ivory-deep); }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Small uppercase label above headings */
+    .eyebrow {
+      margin: 0 0 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: clamp(2.75rem, 11vw, 4rem);
+      line-height: 1.15;
+      color: var(--maroon);
+    }
+
+    .lead {
+      max-width: 34rem;
+      margin: 0.75rem auto 0;
+      color: var(--maroon-soft);
+    }
+
+    /* Thin gold divider: line – motif – line */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: min(16rem, 80%);
+      margin: 1.25rem auto;
+      color: var(--gold);
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+    .divider svg { width: 3rem; height: 1rem; flex: none; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 3rem;              /* comfortable touch target */
+      padding: 0.75rem 1.75rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--white);
+      font: 500 1.05rem/1.2 var(--font-serif);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--rose-dark); }
+    .btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+
+    /* Ornamental corner (drawn once as an SVG <symbol>, reused & mirrored) */
+    .corner {
+      position: absolute;
+      width: clamp(5.5rem, 24vw, 9.5rem);
+      height: auto;
+      aspect-ratio: 1;
+      color: var(--gold);
+      pointer-events: none;
+    }
+    .corner--tl { top: 0; left: 0; }
+    .corner--tr { top: 0; right: 0; transform: scaleX(-1); }
+    .corner--bl { bottom: 0; left: 0; transform: scaleY(-1); }
+    .corner--br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+    /* ---------- 4. Cover ---------- */
+    .cover {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;            /* accounts for mobile browser toolbars */
+      padding: 4.75rem 1.75rem 6.5rem;
+      overflow: hidden;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 42%, var(--white) 0%, var(--ivory) 55%, var(--ivory-deep) 100%);
+    }
+
+    /* Double gold frame inset from the screen edge */
+    .cover-frame {
+      position: absolute;
+      inset: 0.75rem;
+      border: 1px solid var(--gold-line);
+      pointer-events: none;
+    }
+    .cover-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0.35rem;
+      border: 1px solid var(--gold-line-soft);
+    }
+
+    /* Faint mandala behind the names */
+    .mandala {
+      position: absolute;
+      top: 46%; left: 50%;
+      width: min(125vw, 46rem);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .cover-content { position: relative; }
+
+    .couple-art {
+      display: block;
+      width: clamp(10.5rem, 50vw, 15rem);
+      height: auto;
+      aspect-ratio: 300 / 340;
+      margin: 0 auto 1rem;
+    }
+
+    .names {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.5rem 0 0.25rem;
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: clamp(3.6rem, 16vw, 7.5rem);
+      line-height: 1;
+      color: var(--maroon);
+    }
+    .names .amp {
+      font-size: 0.55em;
+      line-height: 1.2;
+      color: var(--rose);
+    }
+
+    .invite-line {
+      max-width: 22rem;
+      margin: 0.75rem auto 0;
+      font-style: italic;
+      color: var(--maroon-soft);
+    }
+
+    .cover-date {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--maroon-soft);
+    }
+    .scroll-hint svg { width: 1.25rem; height: 1.25rem; color: var(--gold-text); }
+
+    /* ---------- 5. Countdown ---------- */
+    .countdown-when {
+      margin: 0.5rem 0 0;
+      font-style: italic;
+      color: var(--maroon-soft);
+    }
+    .countdown-when time { white-space: nowrap; }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      max-width: 36rem;
+      margin: 0 auto;
+    }
+
+    .unit {
+      padding: 1rem 0.25rem 0.85rem;
+      text-align: center;
+      background: var(--white);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px -12px rgba(74, 29, 36, 0.35);
+    }
+    .unit-num {
+      display: block;
+      font-size: clamp(1.9rem, 9vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--rose);
+    }
+    .unit-label {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    .countdown-done {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-script);
+      font-size: 2.5rem;
+      color: var(--rose);
+    }
+
+    /* ---------- 6. Events timeline ---------- */
+    .timeline {
+      --line-x: 0.75rem;             /* horizontal position of the line (mobile) */
+      position: relative;
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 0 0 0 2.25rem;
+      list-style: none;
+    }
+    .timeline::before {               /* the vertical gold line */
+      content: "";
+      position: absolute;
+      top: 0.5rem; bottom: 0.5rem;
+      left: var(--line-x);
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold) 6%, var(--gold) 94%, transparent);
+    }
+
+    .event { position: relative; margin-bottom: 2rem; }
+    .event:last-child { margin-bottom: 0; }
+
+    .event::before {                  /* the dot on the line */
+      content: "";
+      position: absolute;
+      top: 1.9rem;
+      left: calc(var(--line-x) - 2.25rem - 7px);
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      background: var(--rose);
+      border: 3px solid var(--ivory);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .event-card {
+      container-type: inline-size;   /* lets the details adapt to the card's width */
+      padding: 1.5rem 1.25rem;
+      background: var(--white);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 24px -18px rgba(74, 29, 36, 0.45);
+    }
+    .event--featured .event-card {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px var(--rose-tint), 0 10px 24px -18px rgba(74, 29, 36, 0.45);
+    }
+
+    .event-title {
+      margin: 0;
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: 2.4rem;
+      line-height: 1.1;
+      color: var(--maroon);
+    }
+    .event-title .tight { letter-spacing: -0.14em; padding-right: 0.14em; } /* script capitals sit wide apart */
+    .event-blurb {
+      margin: 0.35rem 0 1rem;
+      font-style: italic;
+      color: var(--maroon-soft);
+    }
+
+    .event-details { display: grid; gap: 0.5rem; margin: 0; }
+    .event-details div {
+      display: grid;                 /* narrow card: label sits above value */
+      gap: 0.1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--gold-line-soft);
+    }
+    @container (min-width: 24rem) {  /* wide card: label beside value */
+      .event-details div { grid-template-columns: 6.5rem 1fr; gap: 0.75rem; }
+      .event-details dt { padding-top: 0.2rem; }
+    }
+    .event-details dt {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+    .event-details dd { margin: 0; }
+    .event-details dd a { white-space: nowrap; }
+
+    /* ---------- 7. Venues ---------- */
+    .venue-grid { display: grid; gap: 2.5rem; align-items: center; }
+
+    .venue-list { display: grid; gap: 2rem; }
+
+    .venue + .venue {
+      padding-top: 2rem;
+      border-top: 1px solid var(--gold-line-soft);
+    }
+    .venue .eyebrow { margin-bottom: 0.2rem; }
+    .venue-name {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+    .venue address {
+      margin-bottom: 1.1rem;
+      font-style: normal;
+      color: var(--maroon-soft);
+    }
+
+    /* Map placeholder – replace with a static map image if you like */
+    .map {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+      background: #f6ecdc;
+    }
+    .map svg { display: block; width: 100%; height: 100%; }
+
+    /* ---------- 8. Gallery ---------- */
+    /* Portrait photos in arched frames with an offset gold outline */
+    .gallery {
+      display: grid;
+      align-items: start;            /* frames hug their photos */
+      gap: 2.5rem;
+      max-width: 18rem;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+    }
+    .gallery li {
+      position: relative;
+      padding: 0.7rem;
+    }
+    .gallery li::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--gold);
+      border-radius: 999px 999px 0 0;
+      pointer-events: none;
+    }
+    .gallery picture {
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 2 / 3;
+      border-radius: 999px 999px 0 0;
+      background: var(--ivory-deep); /* shows while the photo loads */
+    }
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---------- 9. RSVP ---------- */
+    .rsvp-card {
+      position: relative;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 2rem;
+      background: var(--white);
+      border: 1px solid var(--gold-line);
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 40px -28px rgba(74, 29, 36, 0.5);
+    }
+    .rsvp-card .corner { width: 4.5rem; }
+    .rsvp-card .section-head { margin-bottom: 2rem; }
+
+    .field {
+      margin: 0 0 1.4rem;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+    .field > label,
+    .field > legend {
+      display: block;
+      margin-bottom: 0.4rem;
+      padding: 0;
+      font-weight: 500;
+    }
+    .hint { font-weight: 400; font-style: italic; color: var(--maroon-soft); }
+
+    .field input[type="text"],
+    .field select,
+    .field textarea {
+      display: block;
+      width: 100%;
+      min-height: 3rem;
+      padding: 0.7rem 0.9rem;
+      font: inherit;
+      color: inherit;
+      background: var(--ivory);
+      border: 1px solid var(--field-border);
+      border-radius: 0.6rem;
+    }
+    .field textarea { min-height: 7rem; resize: vertical; }
+    .field ::placeholder { color: #7c5c61; opacity: 1; }
+    .field select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .choices { display: grid; gap: 0.6rem; }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--field-border);
+      border-radius: 0.6rem;
+      background: var(--ivory);
+      cursor: pointer;
+    }
+    .choice input {
+      width: 1.2rem; height: 1.2rem;
+      margin: 0;
+      accent-color: var(--rose);
+    }
+    .choice:has(input:checked) { border-color: var(--rose); background: var(--rose-tint); }
+    .choice:has(input:focus-visible) { outline: 3px solid var(--maroon); outline-offset: 3px; }
+
+    .rsvp-actions { text-align: center; margin-top: 2rem; }
+    .rsvp-actions .btn { width: 100%; }
+    .form-note {
+      margin: 0.85rem 0 0;
+      font-size: 0.95rem;
+      color: var(--maroon-soft);
+    }
+    .form-status {
+      margin: 0.75rem 0 0;
+      font-weight: 500;
+      color: var(--rose);
+    }
+    .form-status:empty { display: none; }
+
+    /* ---------- 10. Footer ---------- */
+    .site-footer {
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+      background: var(--maroon);
+      color: var(--ivory);
+    }
+    .site-footer .divider { color: var(--gold-light); }
+    .site-footer .divider::before { background: linear-gradient(to right, transparent, var(--gold-light)); }
+    .site-footer .divider::after  { background: linear-gradient(to left,  transparent, var(--gold-light)); }
+    .thanks { margin: 0; font-size: 1.2rem; font-style: italic; }
+    .signature {
+      margin: 0.25rem 0 1.25rem;
+      font-family: var(--font-script);
+      font-size: 2.75rem;
+      line-height: 1.2;
+    }
+    .hashtag {
+      display: inline-block;
+      margin: 0;
+      padding: 0.4rem 1.1rem;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      border: 1px solid rgba(230, 195, 92, 0.5);
+      border-radius: 999px;
+    }
+    .footer-small { margin: 0.9rem 0 0; font-size: 0.95rem; color: #f3e3cf; }
+
+    /* ---------- 11. Language switch, music button & Gujarati typography ---------- */
+    .top-controls {
+      display: none;                 /* shown only when JavaScript is running */
+      position: fixed;
+      z-index: 50;
+      top: calc(env(safe-area-inset-top, 0px) + 1.4rem);
+      right: calc(env(safe-area-inset-right, 0px) + 1.4rem);
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .js .top-controls { display: flex; }
+
+    /* Floating music button (bottom-right): solid note when paused,
+       bouncing bars while playing */
+    .music-btn {
+      position: fixed;
+      z-index: 50;
+      right: calc(env(safe-area-inset-right, 0px) + 1.25rem);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+      display: none;                 /* shown only when JavaScript is running */
+      place-items: center;
+      width: 3.25rem;
+      height: 3.25rem;
+      padding: 0;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      background: var(--rose);
+      color: var(--white);
+      box-shadow: 0 10px 24px -8px rgba(159, 18, 57, 0.55), 0 2px 6px rgba(74, 29, 36, 0.2);
+      cursor: pointer;
+    }
+    .js .music-btn { display: grid; }
+    .music-btn[hidden] { display: none; }   /* hidden if the song can't load */
+    .music-btn:hover { background: var(--rose-dark); }
+    .music-btn svg { width: 1.6rem; height: 1.6rem; }
+    .music-btn .icon-playing { display: none; }
+    .music-btn[aria-pressed="true"] { background: var(--maroon); }
+    .music-btn[aria-pressed="true"] .icon-paused { display: none; }
+    .music-btn[aria-pressed="true"] .icon-playing { display: block; }
+    .music-btn .bar { transform-box: fill-box; transform-origin: 50% 100%; }
+
+    .lang-switch {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      background: rgba(255, 251, 245, 0.95);
+      border: 1px solid var(--gold-line);
+      border-radius: 999px;
+      box-shadow: 0 6px 18px -10px rgba(74, 29, 36, 0.45);
+    }
+    .lang-switch button {
+      min-height: 2.25rem;
+      padding: 0.35rem 0.85rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--maroon);
+      font: 500 0.9rem/1 var(--font-serif);
+      cursor: pointer;
+    }
+    .lang-switch button:hover { background: var(--rose-tint); }
+    .lang-switch button[aria-pressed="true"] { background: var(--rose); color: var(--white); }
+
+    /* Gujarati: Mogra (brush calligraphy) takes the place of the English script
+       font for names and headings; Anek Gujarati is the reading font.
+       Italics and wide letter spacing are turned off because they distort
+       Gujarati letters. Latin words (e.g. "WhatsApp") stay in EB Garamond. */
+    html[lang="gu"] body { font-family: var(--font-gu-text); }
+    html[lang="gu"] :is(.names, .section-title, .event-title, .venue-name, .signature, .countdown-done) {
+      font-family: var(--font-gu-display);
+      font-weight: 400;
+      line-height: 1.3;
+    }
+    html[lang="gu"] .names { font-size: clamp(3rem, 14vw, 5.75rem); }
+    html[lang="gu"] .names .amp { font-family: var(--font-script); }
+    html[lang="gu"] .section-title { font-size: clamp(2.1rem, 8.5vw, 2.9rem); }
+    html[lang="gu"] .event-title { font-size: 1.8rem; }
+    html[lang="gu"] .venue-name { font-size: 1.95rem; }
+    html[lang="gu"] .signature { font-size: 2.3rem; }
+    html[lang="gu"] .countdown-done { font-size: 2.1rem; }
+    html[lang="gu"] :is(.eyebrow, .cover-date, .scroll-hint, .unit-label, .event-details dt, .btn) { letter-spacing: 0.02em; }
+    html[lang="gu"] :is(.eyebrow, .unit-label, .event-details dt) { font-size: 0.9rem; font-weight: 500; }
+    html[lang="gu"] .cover-date { font-weight: 500; }
+    html[lang="gu"] .unit-num { font-family: var(--font-gu-text); font-weight: 500; }
+    html[lang="gu"] :is(.invite-line, .countdown-when, .event-blurb, .hint, .thanks) { font-style: normal; }
+    /* The "ગુજરાતી" label uses the phone's own font until Gujarati is chosen,
+       so English readers don't download a Gujarati font for one word */
+    .lang-switch button[lang="gu"] { font-family: var(--font-gujarati-fallback); font-weight: 500; }
+    html[lang="gu"] .lang-switch button[lang="gu"] { font-family: "Anek Gujarati", var(--font-gujarati-fallback); }
+
+    /* Keep short lines from ending with a single stranded word */
+    :is(.eyebrow, .lead, .invite-line, .countdown-when) { text-wrap: balance; }
+
+    /* ---------- Tablet: 768px and up ---------- */
+    @media (min-width: 768px) {
+      :root { --section-pad: 6rem; }
+
+      .names { flex-direction: row; align-items: baseline; gap: 0.25em; }
+      .names .amp { line-height: 1; }
+
+      .countdown-grid { gap: 1rem; }
+      .unit { padding: 1.5rem 0.5rem 1.25rem; }
+      .unit-label { font-size: 0.78rem; letter-spacing: 0.2em; }
+
+      /* Timeline: line moves to the centre, cards alternate sides
+         and overlap vertically a little so the layout stays compact */
+      .timeline { padding: 0; }
+      .timeline::before { left: 50%; }
+      .event { width: 50%; margin-bottom: 0; }
+      .event + .event { margin-top: -4rem; }
+      .event-card { padding: 1.5rem; }
+      .event:nth-child(odd)  { padding-right: 2.5rem; }
+      .event:nth-child(even) { margin-left: 50%; padding-left: 2.5rem; }
+      .event:nth-child(odd)::before  { left: auto; right: -7.5px; }
+      .event:nth-child(even)::before { left: -7.5px; }
+
+      .venue-grid { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+
+      .gallery { grid-template-columns: 1fr 1fr; max-width: 40rem; gap: 3rem; }
+      .gallery li:nth-child(2) { margin-top: 3rem; } /* gentle stagger */
+
+      .rsvp-card { padding: 3.5rem 3rem 2.5rem; }
+      .choices { grid-template-columns: 1fr 1fr; }
+      .rsvp-actions .btn { width: auto; }
+    }
+
+    /* ---------- Desktop: 1200px and up ---------- */
+    @media (min-width: 1200px) {
+      :root { --section-pad: 7.5rem; }
+      body { font-size: 1.2rem; }
+      .gallery { max-width: 46rem; gap: 4rem; }
+      .event + .event { margin-top: -6rem; }
+    }
+
+    /* ---------- 12. Motion ----------
+       Every animation and transition is defined ONLY for people who
+       have not asked their device to reduce motion. */
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+
+      .btn { transition: background-color 0.2s ease, transform 0.2s ease; }
+      .btn:hover { transform: translateY(-1px); }
+
+      /* Cover fades in */
+      .cover-content { animation: fade-up 1.2s ease-out both; }
+
+      /* Mandala turns very slowly */
+      .mandala { animation: spin 240s linear infinite; }
+
+      /* Diya flames flicker */
+      .couple-art .flame {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: flicker 1.8s ease-in-out infinite alternate;
+      }
+      .couple-art .flame--late { animation-delay: -0.9s; }
+
+      /* Music: bars bounce while playing; a soft ring invites the first tap */
+      .music-btn[aria-pressed="true"] .bar { animation: eq 0.9s ease-in-out infinite; }
+      .music-btn[aria-pressed="true"] .bar:nth-child(2) { animation-delay: -0.3s; }
+      .music-btn[aria-pressed="true"] .bar:nth-child(3) { animation-delay: -0.6s; }
+      .music-btn.is-hinting::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border: 2px solid var(--rose);
+        border-radius: 50%;
+        opacity: 0;
+        animation: ring 1.8s ease-out 1s 4;
+      }
+
+      /* Scroll hint arrow bobs gently */
+      .scroll-hint svg { animation: bob 2.4s ease-in-out infinite; }
+
+      /* Gallery: gentle zoom on hover (pointer devices only) */
+      .gallery img { transition: transform 0.6s ease; }
+      @media (hover: hover) {
+        .gallery li:hover img { transform: scale(1.06); }
+      }
+
+      /* Sections drift in as they scroll into view (JS adds .is-visible) */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(1.25rem);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .js .reveal.is-visible { opacity: 1; transform: none; }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(1rem); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes spin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes flicker {
+      0%   { transform: scale(1, 1); }
+      50%  { transform: scale(0.92, 1.08) skewX(-3deg); }
+      100% { transform: scale(1.04, 0.95) skewX(2deg); }
+    }
+    @keyframes eq {
+      0%, 100% { transform: scaleY(0.4); }
+      50%      { transform: scaleY(1); }
+    }
+    @keyframes ring {
+      0%   { opacity: 0.7; transform: scale(0.9); }
+      100% { opacity: 0;   transform: scale(1.35); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(5px); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==============================================================
+       SVG SPRITE – ornaments drawn once and reused with <use>.
+       Colour follows the CSS `color` of wherever they are used.
+       ============================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Floral + paisley corner (top-left orientation; mirrored via CSS) -->
+      <symbol id="corner" viewBox="0 0 140 140">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <!-- vine with leaves along the top edge… -->
+          <g id="corner-vine">
+            <path d="M34 12c14-7 26 6 40 0s26-7 40 0c6 3 12 3 18 0"/>
+            <path d="M50 10c3-6 9-8 14-7-2 5-7 8-14 7z"/>
+            <path d="M92 13c4 5 10 7 15 5-3-5-9-6-15-5z"/>
+            <circle cx="74" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+            <circle cx="122" cy="19" r="1.3" fill="currentColor" stroke="none"/>
+          </g>
+          <!-- …mirrored down the left edge -->
+          <use href="#corner-vine" transform="matrix(0 1 1 0 0 0)"/>
+          <!-- eight-petal flower in the corner -->
+          <g transform="translate(20 20)">
+            <ellipse id="corner-petal" cy="-8" rx="3.4" ry="7.5"/>
+            <use href="#corner-petal" transform="rotate(45)"/>
+            <use href="#corner-petal" transform="rotate(90)"/>
+            <use href="#corner-petal" transform="rotate(135)"/>
+            <use href="#corner-petal" transform="rotate(180)"/>
+            <use href="#corner-petal" transform="rotate(225)"/>
+            <use href="#corner-petal" transform="rotate(270)"/>
+            <use href="#corner-petal" transform="rotate(315)"/>
+            <circle r="3" fill="#be123c" stroke="none"/>
+          </g>
+          <!-- paisley on the diagonal, tip curling toward the flower -->
+          <g transform="translate(56 56) rotate(-45)">
+            <path d="M0-24c11 3 17 15 15 26-2 11-11 17-19 15-8-2-12-11-8-18 3-6 10-6 11-12 1-4-1-8 1-11z"/>
+            <path d="M1-10c5 5 7 12 5 17-2 5-7 6-10 3" stroke-width=".8"/>
+            <circle cx="1" cy="6" r="2.2" fill="#be123c" stroke="none"/>
+          </g>
+        </g>
+      </symbol>
+
+      <!-- Small diamond motif for dividers -->
+      <symbol id="motif" viewBox="0 0 48 16">
+        <path d="M24 1l7 7-7 7-7-7z" fill="none" stroke="currentColor"/>
+        <path d="M24 5l3 3-3 3-3-3z" fill="#be123c"/>
+        <circle cx="11" cy="8" r="1.6" fill="currentColor"/>
+        <circle cx="37" cy="8" r="1.6" fill="currentColor"/>
+      </symbol>
+
+      <!-- Mandala for the cover background -->
+      <symbol id="mandala" viewBox="-100 -100 200 200">
+        <g fill="none" stroke="currentColor" stroke-width=".7">
+          <circle r="98"/>
+          <circle r="93" stroke-dasharray="1 4"/>
+          <circle r="46"/>
+          <circle r="30"/>
+          <g id="mandala-petal">
+            <path d="M0-46C9-58 9-74 0-90-9-74-9-58 0-46z"/>
+            <path d="M0-30C5-36 5-42 0-46-5-42-5-36 0-30z"/>
+            <circle cy="-95" r="1.5" fill="currentColor"/>
+          </g>
+          <use href="#mandala-petal" transform="rotate(30)"/>
+          <use href="#mandala-petal" transform="rotate(60)"/>
+          <use href="#mandala-petal" transform="rotate(90)"/>
+          <use href="#mandala-petal" transform="rotate(120)"/>
+          <use href="#mandala-petal" transform="rotate(150)"/>
+          <use href="#mandala-petal" transform="rotate(180)"/>
+          <use href="#mandala-petal" transform="rotate(210)"/>
+          <use href="#mandala-petal" transform="rotate(240)"/>
+          <use href="#mandala-petal" transform="rotate(270)"/>
+          <use href="#mandala-petal" transform="rotate(300)"/>
+          <use href="#mandala-petal" transform="rotate(330)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <!-- Top-right language switch. Gujarati text lives in TRANSLATIONS at the bottom. -->
+  <div class="top-controls">
+    <nav class="lang-switch" aria-label="Language" data-i18n-attr="aria-label:nav.lang">
+      <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" lang="gu" data-lang="gu" aria-pressed="false">ગુજરાતી</button>
+    </nav>
+  </div>
+  <!-- Floating music button (bottom-right). Music plays only after a tap
+       (phones block autoplay) and the file isn't downloaded until then.
+       To change the song, replace Content/music.mp3.
+       Note icon: Material Icons "music_note" (Apache 2.0). -->
+  <button type="button" class="music-btn is-hinting" id="music-btn" aria-pressed="false"
+          aria-label="Background music" title="Background music"
+          data-i18n-attr="aria-label:music.label; title:music.label">
+    <svg class="icon-paused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+    <svg class="icon-playing" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <rect class="bar" x="4" y="6" width="3.6" height="14" rx="1.8"/>
+      <rect class="bar" x="10.2" y="3" width="3.6" height="17" rx="1.8"/>
+      <rect class="bar" x="16.4" y="8" width="3.6" height="12" rx="1.8"/>
+    </svg>
+  </button>
+  <audio id="bg-music" src="Content/music.mp3" preload="none" loop></audio>
+
+  <!-- ==============================================================
+       1. COVER
+       ============================================================== -->
+  <header class="cover" id="top">
+    <div class="cover-frame" aria-hidden="true">
+      <svg class="corner corner--tl"><use href="#corner"/></svg>
+      <svg class="corner corner--tr"><use href="#corner"/></svg>
+      <svg class="corner corner--bl"><use href="#corner"/></svg>
+      <svg class="corner corner--br"><use href="#corner"/></svg>
+    </div>
+    <svg class="mandala" aria-hidden="true" focusable="false"><use href="#mandala"/></svg>
+
+    <div class="cover-content">
+      <!-- Bride & groom illustration (hand-drawn SVG: no image download).
+           Colours are set inline; the two diya flames flicker gently. -->
+      <svg class="couple-art" viewBox="0 0 300 340" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="cp-glow" cx="50%" cy="58%" r="55%">
+            <stop offset="0" stop-color="#ffe9c2"/>
+            <stop offset=".55" stop-color="#fff4e2"/>
+            <stop offset="1" stop-color="#fffbf5" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="cp-gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d9a930"/>
+            <stop offset="1" stop-color="#a87708"/>
+          </linearGradient>
+          <linearGradient id="cp-rose" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d81e4b"/>
+            <stop offset="1" stop-color="#9f1239"/>
+          </linearGradient>
+          <linearGradient id="cp-sherwani" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbf0da"/>
+            <stop offset="1" stop-color="#efdcb6"/>
+          </linearGradient>
+          <linearGradient id="cp-flame" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#e8590c"/>
+            <stop offset=".6" stop-color="#fbbf24"/>
+            <stop offset="1" stop-color="#fff7d6"/>
+          </linearGradient>
+          <!-- bandhani: tiny rose dots on ivory -->
+          <pattern id="cp-bandhani" width="7" height="7" patternUnits="userSpaceOnUse">
+            <rect width="7" height="7" fill="#fff8ec"/>
+            <circle cx="3.5" cy="3.5" r="1.05" fill="#be123c"/>
+          </pattern>
+        </defs>
+
+        <!-- warm glow -->
+        <ellipse cx="150" cy="200" rx="140" ry="150" fill="url(#cp-glow)"/>
+
+        <!-- jharokha arch: outer + inner line -->
+        <g fill="none" stroke="url(#cp-gold)" stroke-linecap="round">
+          <path d="M36 326V146c0-50 52-74 84-96 14-10 24-20 30-34 6 14 16 24 30 34 32 22 84 46 84 96v180" stroke-width="2"/>
+          <path d="M46 326V148c0-44 46-66 78-87 12-8 21-17 26-28 5 11 14 20 26 28 32 21 78 43 78 87v178" stroke-width=".9"/>
+        </g>
+        <!-- finial on top of the arch -->
+        <g fill="url(#cp-gold)">
+          <path d="M150 2c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z"/>
+          <circle cx="36" cy="146" r="3"/><circle cx="264" cy="146" r="3"/>
+        </g>
+
+        <!-- marigold strings hanging inside the arch -->
+        <g stroke-linecap="round" fill="none">
+          <path d="M62 128v104" stroke="#f59e0b" stroke-width="7" stroke-dasharray="0 8"/>
+          <path d="M62 132v100" stroke="#e8590c" stroke-width="5" stroke-dasharray="0 8" stroke-dashoffset="4"/>
+          <path d="M238 128v104" stroke="#f59e0b" stroke-width="7" stroke-dasharray="0 8"/>
+          <path d="M238 132v100" stroke="#e8590c" stroke-width="5" stroke-dasharray="0 8" stroke-dashoffset="4"/>
+        </g>
+        <g fill="#3f7d4e">
+          <path d="M62 236c-5 5-5 11 0 16 5-5 5-11 0-16z"/>
+          <path d="M238 236c-5 5-5 11 0 16 5-5 5-11 0-16z"/>
+        </g>
+
+        <!-- ===== Bride's odhni (behind everything) ===== -->
+        <path d="M184 98c-15 0-24 11-24 26-2 40-12 120-24 196h96c-12-76-22-156-24-196 0-15-9-26-24-26z"
+              fill="url(#cp-rose)"/>
+        <path d="M184 98c-15 0-24 11-24 26-2 40-12 120-24 196M184 98c15 0 24 11 24 26 2 40 12 120 24 196"
+              fill="none" stroke="#f3c95a" stroke-width="2" stroke-dasharray="0 4.5" stroke-linecap="round"/>
+
+        <!-- ===== Groom ===== -->
+        <g>
+          <!-- churidar + mojari -->
+          <path d="M104 268h11l-1 44h-9z M121 268h11l-1 44h-9z" fill="#f4e4c4"/>
+          <path d="M100 314c0-4 4-5 9-5h6v6h-11c-3 0-4-0-4-1z M127 309h6c5 0 9 1 9 5 0 1-1 1-4 1h-11z" fill="url(#cp-gold)"/>
+          <!-- sherwani -->
+          <path d="M97 152c4-5 12-7 17-8h10c5 1 13 3 17 8l6 58 4 62H86l4-62z" fill="url(#cp-sherwani)" stroke="#c89b3c" stroke-width="1"/>
+          <!-- hem border -->
+          <path d="M87 262h63" stroke="#c89b3c" stroke-width="5"/>
+          <path d="M87 262h63" stroke="#fff3cf" stroke-width="1" stroke-dasharray="2 3"/>
+          <!-- arms -->
+          <path d="M97 153c-6 8-9 30-9 58l2 14h8l1-16c0-22 3-38 6-46z" fill="url(#cp-sherwani)" stroke="#c89b3c" stroke-width="1"/>
+          <path d="M141 153c6 8 9 30 9 58l-2 14h-8l-1-16c0-22-3-38-6-46z" fill="url(#cp-sherwani)" stroke="#c89b3c" stroke-width="1"/>
+          <circle cx="94" cy="228" r="4.2" fill="#c98e6b"/>
+          <circle cx="144" cy="228" r="4.2" fill="#c98e6b"/>
+          <!-- buttons -->
+          <g fill="url(#cp-gold)">
+            <circle cx="119" cy="160" r="1.6"/><circle cx="119" cy="170" r="1.6"/><circle cx="119" cy="180" r="1.6"/>
+            <circle cx="119" cy="190" r="1.6"/><circle cx="119" cy="200" r="1.6"/>
+          </g>
+          <!-- stole -->
+          <path d="M136 148c4 2 6 5 6 8L104 240l-9-3 37-86z" fill="url(#cp-rose)"/>
+          <path d="M141 156L104 240" stroke="#f3c95a" stroke-width="1.2" stroke-dasharray="0 3.5" stroke-linecap="round"/>
+          <!-- neck, collar -->
+          <path d="M114 136h10v10h-10z" fill="#b97e5c"/>
+          <path d="M112 144h14l-2 5h-10z" fill="#c89b3c"/>
+          <!-- pearl mala -->
+          <path d="M108 150c2 18 7 30 11 32 4-2 9-14 11-32" fill="none" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 4"/>
+          <path d="M110 150c2 12 6 21 9 23 3-2 7-11 9-23" fill="none" stroke="#e5c07b" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 3.6"/>
+          <!-- ears, face, beard -->
+          <ellipse cx="107.5" cy="125" rx="2.4" ry="3.8" fill="#b97e5c"/>
+          <ellipse cx="130.5" cy="125" rx="2.4" ry="3.8" fill="#b97e5c"/>
+          <ellipse cx="119" cy="124" rx="11.5" ry="13.5" fill="#c98e6b"/>
+          <path d="M108.6 128c1 6.4 5 9.6 10.4 9.6s9.4-3.2 10.4-9.6c-1.8 2.2-3.6 3.2-5.2 3.4-1.6-.9-3.3-1.3-5.2-1.3s-3.6.4-5.2 1.3c-1.6-.2-3.4-1.2-5.2-3.4z" fill="#4a2f26"/>
+          <!-- safa (turban) -->
+          <path d="M106 120c-3-16 3-29 13-30 12-1 18 11 15 30-5-4-10-6-14-6s-10 2-14 6z" fill="url(#cp-rose)"/>
+          <path d="M106 119c5-4 9-6 14-6s9 2 14 6" fill="none" stroke="url(#cp-gold)" stroke-width="3"/>
+          <path d="M109 109c5-5 13-6 21-2M108 101c6-5 14-6 20-1" fill="none" stroke="#9f1239" stroke-width="1.2"/>
+          <!-- kalgi (plume) with brooch -->
+          <circle cx="126" cy="104" r="3" fill="#fff3cf" stroke="url(#cp-gold)" stroke-width="1.4"/>
+          <path d="M126 101c0-12 6-20 14-25-2 9-6 16-12 24" fill="#fffaf0" stroke="#e5c07b" stroke-width=".8"/>
+          <circle cx="140" cy="76" r="1.6" fill="url(#cp-gold)"/>
+        </g>
+
+        <!-- ===== Bride (front) ===== -->
+        <g>
+          <!-- panetar skirt with bandhani -->
+          <path d="M171 178c-8 46-16 100-22 136h70c-6-36-14-90-22-136z" fill="url(#cp-bandhani)"/>
+          <!-- red border bands -->
+          <path d="M150.5 302c-.6 4-1 8-1.5 12h70c-.5-4-1-8-1.6-12z" fill="url(#cp-rose)"/>
+          <path d="M151 299.5h66.6" stroke="url(#cp-gold)" stroke-width="1.6"/>
+          <path d="M173 178c-4 30-10 70-14 110" fill="none" stroke="url(#cp-rose)" stroke-width="5" opacity=".9"/>
+          <path d="M173 178c-4 30-10 70-14 110" fill="none" stroke="#f3c95a" stroke-width="1" stroke-dasharray="0 3.5" stroke-linecap="round"/>
+          <!-- feet -->
+          <path d="M166 315c0-3 3-4 7-4h5v5h-10c-2 0-2 0-2-1zM190 311h5c4 0 7 1 7 4 0 1 0 1-2 1h-10z" fill="#c98e6b"/>
+          <!-- blouse -->
+          <path d="M172 140c4-2 9-3 12-3s8 1 12 3l3 40h-30z" fill="#7a1f2e"/>
+          <!-- arms meeting at the front -->
+          <path d="M172 141c-6 6-8 22-8 34 0 8 6 14 14 14h4v-8h-4c-4 0-6-3-6-7 0-9 1-20 4-28z" fill="#8c2435"/>
+          <path d="M196 141c6 6 8 22 8 34 0 8-6 14-14 14h-4v-8h4c4 0 6-3 6-7 0-9-1-20-4-28z" fill="#8c2435"/>
+          <path d="M172 141c-3 8-4 18-4 24M196 141c3 8 4 18 4 24" fill="none" stroke="#f3c95a" stroke-width=".9" stroke-dasharray="0 3" stroke-linecap="round"/>
+          <!-- hands -->
+          <ellipse cx="179" cy="185" rx="4.5" ry="3.6" fill="#c98e6b"/>
+          <ellipse cx="189" cy="185" rx="4.5" ry="3.6" fill="#c98e6b"/>
+          <!-- bangles -->
+          <path d="M173 180.5v8.5M175.5 180.5v8.5M195 180.5v8.5M192.5 180.5v8.5" stroke="url(#cp-gold)" stroke-width="1.6"/>
+          <!-- small posy held in the hands -->
+          <circle cx="184" cy="186" r="5.5" fill="#f59e0b"/>
+          <circle cx="179" cy="189" r="3.5" fill="#be123c"/>
+          <circle cx="189" cy="189" r="3.5" fill="#be123c"/>
+          <!-- neck & necklace -->
+          <path d="M179 132h10v8h-10z" fill="#b97e5c"/>
+          <path d="M176 139c2 9 5 14 8 15 3-1 6-6 8-15" fill="none" stroke="url(#cp-gold)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="184" cy="155" r="2.4" fill="#be123c" stroke="url(#cp-gold)" stroke-width="1"/>
+          <!-- face -->
+          <ellipse cx="184" cy="121" rx="10.5" ry="12.5" fill="#c98e6b"/>
+          <!-- hair -->
+          <path d="M173.5 123c-1-9 4-15 10.5-15s11.5 6 10.5 15c-2-5-6-8-10.5-8s-8.5 3-10.5 8z" fill="#2b1a17"/>
+          <!-- odhni over the head (front edge) -->
+          <path d="M168 128c-2-18 5-28 16-28s18 10 16 28c-3-12-8-19-16-19s-13 7-16 19z" fill="url(#cp-rose)"/>
+          <path d="M168 128c-3-12 4-24 16-24" fill="none" stroke="#f3c95a" stroke-width="1.4" stroke-dasharray="0 3.5" stroke-linecap="round"/>
+          <path d="M200 128c3-12-4-24-16-24" fill="none" stroke="#f3c95a" stroke-width="1.4" stroke-dasharray="0 3.5" stroke-linecap="round"/>
+          <!-- maang tikka -->
+          <path d="M184 109v5" stroke="url(#cp-gold)" stroke-width="1"/>
+          <circle cx="184" cy="115" r="1.8" fill="url(#cp-gold)"/>
+        </g>
+
+        <!-- diyas at the base -->
+        <g>
+          <path d="M52 318c3 6 17 6 20 0z" fill="url(#cp-gold)"/>
+          <path d="M62 316c-4-4-4-9 0-14 4 5 4 10 0 14z" fill="url(#cp-flame)" class="flame"/>
+          <path d="M228 318c3 6 17 6 20 0z" fill="url(#cp-gold)"/>
+          <path d="M238 316c-4-4-4-9 0-14 4 5 4 10 0 14z" fill="url(#cp-flame)" class="flame flame--late"/>
+        </g>
+        <!-- floor line -->
+        <path d="M30 326h240" stroke="url(#cp-gold)" stroke-width="1.2"/>
+        <path d="M90 331h120" stroke="#b8860b" stroke-width=".6" opacity=".6"/>
+      </svg>
+      <p class="eyebrow" data-i18n="cover.eyebrow">Together with their families</p>
+      <h1 class="names">
+        <span data-i18n="names.groom">Rutul</span>
+        <span class="amp">&amp;</span>
+        <span data-i18n="names.bride">Bhumika</span>
+      </h1>
+      <p class="invite-line" data-i18n="cover.invite">invite you to celebrate their wedding and the beginning of their forever</p>
+
+      <div class="divider" aria-hidden="true"><svg><use href="#motif"/></svg></div>
+
+      <p class="cover-date"><time datetime="2027-01-29" data-i18n="cover.date">Friday · 29 January 2027</time></p>
+    </div>
+
+    <a class="scroll-hint" href="#countdown">
+      <span data-i18n="cover.scroll">Scroll to continue</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+        <path d="M6 9l6 6 6-6"/>
+      </svg>
+    </a>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================
+         2. COUNTDOWN  (target date/time is set in CONFIG at the bottom)
+         ============================================================ -->
+    <section class="section section--tint" id="countdown" aria-labelledby="countdown-title">
+      <div class="container reveal">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="cd.eyebrow">Save the date</p>
+          <h2 class="section-title" id="countdown-title" data-i18n="cd.title">Counting the days</h2>
+          <p class="countdown-when" data-i18n="cd.when">
+            until our wedding day,
+            <time datetime="2027-01-29">Friday, 29 January 2027</time>
+          </p>
+        </div>
+
+        <!-- role="timer" is not announced every second, so screen readers aren't flooded -->
+        <div class="countdown-grid" id="timer" role="timer" aria-label="Time remaining until the wedding" data-i18n-attr="aria-label:cd.timer">
+          <div class="unit"><span class="unit-num" data-unit="days">–</span><span class="unit-label" data-i18n="cd.days">Days</span></div>
+          <div class="unit"><span class="unit-num" data-unit="hours">–</span><span class="unit-label" data-i18n="cd.hours">Hours</span></div>
+          <div class="unit"><span class="unit-num" data-unit="minutes">–</span><span class="unit-label" data-i18n="cd.minutes">Minutes</span></div>
+          <div class="unit"><span class="unit-num" data-unit="seconds">–</span><span class="unit-label" data-i18n="cd.seconds">Seconds</span></div>
+        </div>
+        <p class="countdown-done" id="countdown-done" data-i18n="cd.done" hidden>Today, we say “I do”!</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. EVENTS  – one <li class="event"> per ceremony.
+         Add class "event--featured" to highlight one.
+         ============================================================ -->
+    <section class="section" id="events" aria-labelledby="events-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="ev.eyebrow">The celebrations</p>
+          <h2 class="section-title" id="events-title" data-i18n="ev.title">Wedding events</h2>
+          <p class="lead" data-i18n="ev.lead">Three days, five occasions – we would love to have you at every one.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="event reveal">
+            <article class="event-card" aria-labelledby="ev-haldi">
+              <h3 class="event-title" id="ev-haldi" data-i18n="ev.haldi.title">Haldi</h3>
+              <p class="event-blurb" data-i18n="ev.haldi.blurb">Turmeric, marigolds and blessings for the groom-to-be.</p>
+              <dl class="event-details">
+                <div><dt data-i18n="ev.date">Date</dt><dd><time datetime="2027-01-27" data-i18n="date.27">Wednesday, 27 January 2027</time></dd></div>
+                <div><dt data-i18n="ev.time">Time</dt><dd><time datetime="2027-01-27T09:00+05:30" data-i18n="ev.haldi.time">9:00 AM onwards</time></dd></div>
+                <div><dt data-i18n="ev.venue">Venue</dt><dd><span data-i18n="place.kabir">Kabir Nagar, Feeder Road, Bilimora</span> · <a href="https://maps.app.goo.gl/GGCqbXKJpKFhPLwC9" target="_blank" rel="noopener"><span data-i18n="ev.directions">Directions</span><span class="visually-hidden" data-i18n="ev.to.kabir"> to Kabir Nagar (opens in a new tab)</span></a></dd></div>
+              </dl>
+            </article>
+          </li>
+
+          <li class="event reveal">
+            <article class="event-card" aria-labelledby="ev-dj-night">
+              <h3 class="event-title" id="ev-dj-night" data-i18n="ev.dj-night.title"><span class="tight">DJ</span> night</h3>
+              <p class="event-blurb" data-i18n="ev.dj-night.blurb">Music and dancing the night before the wedding.</p>
+              <dl class="event-details">
+                <div><dt data-i18n="ev.date">Date</dt><dd><time datetime="2027-01-28" data-i18n="date.28">Thursday, 28 January 2027</time></dd></div>
+                <div><dt data-i18n="ev.time">Time</dt><dd><time datetime="2027-01-28T20:00+05:30" data-i18n="ev.dj-night.time">8:00 PM onwards</time></dd></div>
+                <div><dt data-i18n="ev.venue">Venue</dt><dd><span data-i18n="place.kabir">Kabir Nagar, Feeder Road, Bilimora</span> · <a href="https://maps.app.goo.gl/GGCqbXKJpKFhPLwC9" target="_blank" rel="noopener"><span data-i18n="ev.directions">Directions</span><span class="visually-hidden" data-i18n="ev.to.kabir"> to Kabir Nagar (opens in a new tab)</span></a></dd></div>
+              </dl>
+            </article>
+          </li>
+
+          <li class="event reveal">
+            <article class="event-card" aria-labelledby="ev-grah-shanti">
+              <h3 class="event-title" id="ev-grah-shanti" data-i18n="ev.grah-shanti.title">Grah shanti</h3>
+              <p class="event-blurb" data-i18n="ev.grah-shanti.blurb">Prayers for peace and blessings to begin the wedding day.</p>
+              <dl class="event-details">
+                <div><dt data-i18n="ev.date">Date</dt><dd><time datetime="2027-01-29" data-i18n="date.29">Friday, 29 January 2027</time></dd></div>
+                <div><dt data-i18n="ev.time">Time</dt><dd><time datetime="2027-01-29T08:00+05:30" data-i18n="ev.grah-shanti.time">8:00 AM</time></dd></div>
+                <div><dt data-i18n="ev.venue">Venue</dt><dd><span data-i18n="place.jalaram">Jalaram Hall, Somnath Road, Bilimora</span> · <a href="https://maps.app.goo.gl/Gw3t4s9zTzEPUGXWA" target="_blank" rel="noopener"><span data-i18n="ev.directions">Directions</span><span class="visually-hidden" data-i18n="ev.to.jalaram"> to Jalaram Hall (opens in a new tab)</span></a></dd></div>
+              </dl>
+            </article>
+          </li>
+
+          <li class="event reveal">
+            <article class="event-card" aria-labelledby="ev-lunch">
+              <h3 class="event-title" id="ev-lunch" data-i18n="ev.lunch.title">Lunch</h3>
+              <p class="event-blurb" data-i18n="ev.lunch.blurb">A meal together with family and friends.</p>
+              <dl class="event-details">
+                <div><dt data-i18n="ev.date">Date</dt><dd><time datetime="2027-01-29" data-i18n="date.29">Friday, 29 January 2027</time></dd></div>
+                <div><dt data-i18n="ev.time">Time</dt><dd><time datetime="2027-01-29T11:30+05:30" data-i18n="ev.lunch.time">11:30 AM</time></dd></div>
+                <div><dt data-i18n="ev.venue">Venue</dt><dd><span data-i18n="place.jalaram">Jalaram Hall, Somnath Road, Bilimora</span> · <a href="https://maps.app.goo.gl/Gw3t4s9zTzEPUGXWA" target="_blank" rel="noopener"><span data-i18n="ev.directions">Directions</span><span class="visually-hidden" data-i18n="ev.to.jalaram"> to Jalaram Hall (opens in a new tab)</span></a></dd></div>
+              </dl>
+            </article>
+          </li>
+
+          <li class="event event--featured reveal">
+            <article class="event-card" aria-labelledby="ev-varyatra">
+              <h3 class="event-title" id="ev-varyatra" data-i18n="ev.varyatra.title">Varyatra</h3>
+              <p class="event-blurb" data-i18n="ev.varyatra.blurb">The groom’s wedding procession sets off for Degam.</p>
+              <dl class="event-details">
+                <div><dt data-i18n="ev.date">Date</dt><dd><time datetime="2027-01-29" data-i18n="date.29">Friday, 29 January 2027</time></dd></div>
+                <div><dt data-i18n="ev.time">Time</dt><dd><time datetime="2027-01-29T16:00+05:30" data-i18n="ev.varyatra.time">4:00 PM</time></dd></div>
+                <div><dt data-i18n="ev.venue">Venue</dt><dd><span data-i18n="place.varyatra">From Kabir Nagar, Feeder Road, Bilimora to Degam</span> · <a href="https://maps.app.goo.gl/GGCqbXKJpKFhPLwC9" target="_blank" rel="noopener"><span data-i18n="ev.directions">Directions</span><span class="visually-hidden" data-i18n="ev.to.kabir"> to Kabir Nagar (opens in a new tab)</span></a></dd></div>
+              </dl>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. VENUES  – each "Open in Maps" button uses your Google Maps link
+         ============================================================ -->
+    <section class="section section--tint" id="venue" aria-labelledby="venue-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="vn.eyebrow">Where to find us</p>
+          <h2 class="section-title" id="venue-title" data-i18n="vn.title">The venues</h2>
+        </div>
+
+        <div class="venue-grid">
+          <div class="venue-list reveal">
+            <div class="venue">
+              <p class="eyebrow" data-i18n="vn.kabir.events">Haldi · DJ night · Varyatra</p>
+              <p class="venue-name" data-i18n="vn.kabir.name">Kabir Nagar</p>
+              <address data-i18n="vn.kabir.addr">Feeder Road, Bilimora</address>
+              <a class="btn" href="https://maps.app.goo.gl/GGCqbXKJpKFhPLwC9" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>
+                </svg>
+                <span data-i18n="vn.open">Open in Maps</span>
+                <span class="visually-hidden" data-i18n="vn.open.kabir">: Kabir Nagar (opens in a new tab)</span>
+              </a>
+            </div>
+            <div class="venue">
+              <p class="eyebrow" data-i18n="vn.jalaram.events">Grah shanti · Lunch</p>
+              <p class="venue-name" data-i18n="vn.jalaram.name">Jalaram Hall</p>
+              <address data-i18n="vn.jalaram.addr">Somnath Road, Bilimora</address>
+              <a class="btn" href="https://maps.app.goo.gl/Gw3t4s9zTzEPUGXWA" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>
+                </svg>
+                <span data-i18n="vn.open">Open in Maps</span>
+                <span class="visually-hidden" data-i18n="vn.open.jalaram">: Jalaram Hall (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Map placeholder: a lightweight drawing instead of a heavy embedded map -->
+          <div class="map reveal" role="img" aria-label="Illustrated map of Bilimora marking Kabir Nagar and Jalaram Hall" data-i18n-attr="aria-label:vn.map">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <!-- river -->
+              <path d="M-10 270c60-20 110 0 170-10s120-40 250-20v70H-10z" fill="#e3ece9"/>
+              <!-- faint grid of minor streets -->
+              <g stroke="#ead9bd" stroke-width="2">
+                <path d="M0 60h400M0 140h400M0 200h400M60 0v300M150 0v300M300 0v300"/>
+              </g>
+              <!-- main roads -->
+              <g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round">
+                <path d="M-10 230C80 200 140 170 200 140S330 60 410 40"/>
+                <path d="M120 -10C130 80 140 160 110 310"/>
+              </g>
+              <g fill="none" stroke="#b8860b" stroke-width="1" stroke-dasharray="6 6" opacity=".6">
+                <path d="M-10 230C80 200 140 170 200 140S330 60 410 40"/>
+              </g>
+              <text x="390" y="286" text-anchor="end" font-family="Georgia, serif" font-size="13" font-style="italic" fill="#6b3a41" data-i18n="map.town">Bilimora</text>
+              <!-- pin 1: Kabir Nagar -->
+              <g transform="translate(270 92)">
+                <ellipse cy="4" rx="10" ry="3.5" fill="#4a1d24" opacity=".15"/>
+                <path d="M0 2C-3-8-15-15-15-27a15 15 0 0 1 30 0C15-15 3-8 0 2z" fill="#be123c"/>
+                <circle cy="-27" r="6" fill="#fffbf5"/>
+              </g>
+              <g transform="translate(222 110)">
+                <rect width="96" height="26" rx="13" fill="#fffbf5" stroke="#b8860b"/>
+                <text x="48" y="17.5" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#4a1d24" data-i18n="vn.kabir.name">Kabir Nagar</text>
+              </g>
+              <!-- pin 2: Jalaram Hall -->
+              <g transform="translate(118 196)">
+                <ellipse cy="4" rx="10" ry="3.5" fill="#4a1d24" opacity=".15"/>
+                <path d="M0 2C-3-8-15-15-15-27a15 15 0 0 1 30 0C15-15 3-8 0 2z" fill="#be123c"/>
+                <circle cy="-27" r="6" fill="#fffbf5"/>
+              </g>
+              <g transform="translate(66 214)">
+                <rect width="104" height="26" rx="13" fill="#fffbf5" stroke="#b8860b"/>
+                <text x="52" y="17.5" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#4a1d24" data-i18n="vn.jalaram.name">Jalaram Hall</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. GALLERY  – photos live in the Content/ folder (WebP + JPEG
+         fallback, cropped to 2:3). To add one, copy an <li> block and
+         describe the new photo in its alt text (and in TRANSLATIONS).
+         ============================================================ -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="gl.eyebrow">Moments</p>
+          <h2 class="section-title" id="gallery-title" data-i18n="gl.title">Gallery</h2>
+        </div>
+
+        <ul class="gallery reveal">
+          <li>
+            <picture>
+              <source type="image/webp" srcset="Content/rutul-bhumika-1.webp">
+              <img src="Content/rutul-bhumika-1.jpg" width="575" height="862" loading="lazy" decoding="async"
+                   alt="Rutul and Bhumika smiling at each other by the sea, with the sun low behind them"
+                   data-i18n-attr="alt:gl.alt1">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source type="image/webp" srcset="Content/rutul-bhumika-2.webp">
+              <img src="Content/rutul-bhumika-2.jpg" width="575" height="862" loading="lazy" decoding="async"
+                   alt="Rutul and Bhumika standing together barefoot on the beach"
+                   data-i18n-attr="alt:gl.alt2">
+            </picture>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. RSVP  – the form builds a WhatsApp message; nothing is stored.
+         Set your WhatsApp number in CONFIG at the bottom of the page.
+         ============================================================ -->
+    <section class="section section--tint" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="container">
+        <div class="rsvp-card reveal">
+          <svg class="corner corner--tl" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
+          <svg class="corner corner--br" aria-hidden="true" focusable="false"><use href="#corner"/></svg>
+
+          <div class="section-head">
+            <p class="eyebrow" data-i18n="rs.eyebrow">Kindly reply by <span style="white-space:nowrap">15 January 2027</span></p>
+            <h2 class="section-title" id="rsvp-title" data-i18n="rs.title">RSVP</h2>
+            <p class="lead" data-i18n="rs.lead">We would love to know if you can join us, so we can plan the celebrations (and the seating!).</p>
+          </div>
+
+          <form id="rsvp-form" aria-describedby="rsvp-note">
+            <div class="field">
+              <label for="guest-name" data-i18n="rs.name">Your name</label>
+              <input id="guest-name" name="name" type="text" autocomplete="name" required
+                     pattern=".*\S.*" title="Please enter your name" placeholder="e.g. Priya Sharma"
+                     data-i18n-attr="title:rs.name.title; placeholder:rs.name.placeholder">
+            </div>
+
+            <fieldset class="field">
+              <legend data-i18n="rs.join">Will you be joining us?</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="attending" value="yes" required>
+                  <span data-i18n="rs.yes">Joyfully accepts</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="attending" value="no">
+                  <span data-i18n="rs.no">Regretfully declines</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="guest-count"><span data-i18n="rs.guests">Number of guests</span> <span class="hint" data-i18n="rs.guests.hint">(including you)</span></label>
+              <select id="guest-count" name="guests">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="guest-message"><span data-i18n="rs.msg">A message for the couple</span> <span class="hint" data-i18n="rs.msg.hint">(optional)</span></label>
+              <textarea id="guest-message" name="message" rows="4" maxlength="500"
+                        placeholder="Blessings, song requests, dietary needs…"
+                        data-i18n-attr="placeholder:rs.msg.placeholder"></textarea>
+            </div>
+
+            <div class="rsvp-actions">
+              <button type="submit" class="btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/>
+                </svg>
+                <span data-i18n="rs.submit">Reply on WhatsApp</span>
+              </button>
+              <p class="form-note" id="rsvp-note" data-i18n="rs.note">Opens WhatsApp with your reply ready – just tap send. Nothing is saved on this page.</p>
+              <p class="form-status" id="rsvp-status" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==============================================================
+       7. FOOTER
+       ============================================================== -->
+  <footer class="site-footer">
+    <p class="thanks" data-i18n="ft.thanks">Thank you for being part of our story.</p>
+    <p class="signature" data-i18n="ft.sign">Rutul &amp; Bhumika</p>
+    <div class="divider" aria-hidden="true"><svg><use href="#motif"/></svg></div>
+    <p class="hashtag">#RutulWedsBhumika</p>
+    <p class="footer-small" data-i18n="ft.small">Share your photos with our hashtag so we can relive every moment.</p>
+  </footer>
+
+  <script>
+    /* ================================================================
+       CONFIG – the only values you normally need to change
+       ================================================================ */
+    const CONFIG = {
+      // Start of the wedding day in India time, so the countdown is
+      // correct for guests anywhere in the world.
+      weddingDate: '2027-01-29T00:00:00+05:30',
+
+      // WhatsApp number that receives RSVPs: country code + number, digits
+      // only, e.g. '919876543210'. Leave empty ('') and WhatsApp will ask
+      // the guest which chat to send the reply to.
+      whatsappNumber: '',
+
+      // Language shown on first visit: 'en' (English) or 'gu' (Gujarati).
+      // A guest's own choice is remembered on their phone after that.
+      // Tip: share a link ending in ?lang=gu to open straight in Gujarati.
+      defaultLanguage: 'en'
+    };
+
+    /* ================================================================
+       TRANSLATIONS
+       English text lives in the HTML. Any element marked data-i18n="key"
+       shows the Gujarati text below when Gujarati is selected; elements
+       marked data-i18n-attr="attribute:key" get a translated attribute
+       (placeholder, alt text, labels for screen readers).
+       "en" only holds the text that JavaScript builds itself.
+       ================================================================ */
+    const TRANSLATIONS = {
+      en: {
+        'js.status':   'Opening WhatsApp… tap send there to confirm your reply.',
+        'wa.title':    'RSVP for Rutul & Bhumika’s wedding 💍',
+        'wa.name':     'Name: ',
+        'wa.attending':'Attending: ',
+        'wa.yes':      'Yes, joyfully! 🎉',
+        'wa.no':       'Sadly, I can’t make it 🙏',
+        'wa.guests':   'Guests: ',
+        'wa.message':  'Message: '
+      },
+      gu: {
+        'doc.title':        'રૂતુલ & ભૂમિકા · ૨૯ જાન્યુઆરી ૨૦૨૭',
+        'skip':             'મુખ્ય માહિતી પર જાઓ',
+        'nav.lang':         'ભાષા',
+        'music.label':      'પૃષ્ઠભૂમિ સંગીત',
+
+        /* Cover */
+        'cover.eyebrow':    'પરિવારજનોના આશીર્વાદ સાથે',
+        'names.groom':      'રૂતુલ',
+        'names.bride':      'ભૂમિકા',
+        'cover.invite':     'આપને તેમના લગ્નોત્સવમાં પધારવા ભાવભર્યું આમંત્રણ પાઠવે છે',
+        'cover.date':       'શુક્રવાર · ૨૯ જાન્યુઆરી ૨૦૨૭',
+        'cover.scroll':     'આગળ જોવા સ્ક્રોલ કરો',
+
+        /* Countdown */
+        'cd.eyebrow':       'તારીખ યાદ રાખજો',
+        'cd.title':         'શુભ ઘડીની પ્રતીક્ષા',
+        'cd.when':          'લગ્નના શુભ દિવસ, <time datetime="2027-01-29">શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭</time> સુધી',
+        'cd.timer':         'લગ્ન સુધી બાકી સમય',
+        'cd.days':          'દિવસ',
+        'cd.hours':         'કલાક',
+        'cd.minutes':       'મિનિટ',
+        'cd.seconds':       'સેકન્ડ',
+        'cd.done':          'આજે અમારા શુભ લગ્ન છે!',
+
+        /* Events */
+        'ev.eyebrow':       'ઉજવણી',
+        'ev.title':         'શુભ પ્રસંગો',
+        'ev.lead':          'ત્રણ દિવસ, પાંચ પ્રસંગો – દરેક પ્રસંગે આપની ઉપસ્થિતિ પ્રાર્થનીય છે.',
+        'ev.date':          'તારીખ',
+        'ev.time':          'સમય',
+        'ev.venue':         'સ્થળ',
+        'ev.directions':    'રસ્તો જુઓ',
+        'ev.to.kabir':      ' – કબીર નગર (નવા ટૅબમાં ખૂલશે)',
+        'ev.to.jalaram':    ' – જલારામ હૉલ (નવા ટૅબમાં ખૂલશે)',
+        'date.27':          'બુધવાર, ૨૭ જાન્યુઆરી ૨૦૨૭',
+        'date.28':          'ગુરુવાર, ૨૮ જાન્યુઆરી ૨૦૨૭',
+        'date.29':          'શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭',
+        'place.kabir':      'કબીર નગર, ફીડર રોડ, બીલીમોરા',
+        'place.jalaram':    'જલારામ હૉલ, સોમનાથ રોડ, બીલીમોરા',
+        'place.varyatra':   'કબીર નગર, ફીડર રોડ, બીલીમોરાથી દેગામ',
+
+        'ev.haldi.title':   'હલ્દી',
+        'ev.haldi.blurb':   'વરરાજા માટે હળદર, ગલગોટાનાં ફૂલ અને આશીર્વાદ.',
+        'ev.haldi.time':    'સવારે ૯:૦૦ વાગ્યાથી',
+
+        'ev.dj-night.title':'ડીજે નાઈટ',
+        'ev.dj-night.blurb':'લગ્નની આગલી રાતે સંગીત અને નાચગાન.',
+        'ev.dj-night.time': 'રાત્રે ૮:૦૦ વાગ્યાથી',
+
+        'ev.grah-shanti.title':'ગ્રહશાંતિ',
+        'ev.grah-shanti.blurb':'શાંતિ અને આશીર્વાદ માટેની પૂજાથી લગ્નના દિવસની શરૂઆત.',
+        'ev.grah-shanti.time': 'સવારે ૮:૦૦ વાગ્યે',
+
+        'ev.lunch.title':   'ભોજન',
+        'ev.lunch.blurb':   'પરિવારજનો અને મિત્રો સાથે ભોજન.',
+        'ev.lunch.time':    'સવારે ૧૧:૩૦ વાગ્યે',
+
+        'ev.varyatra.title':'વરયાત્રા',
+        'ev.varyatra.blurb':'વરરાજાની જાન દેગામ જવા પ્રસ્થાન કરશે.',
+        'ev.varyatra.time': 'સાંજે ૪:૦૦ વાગ્યે',
+
+        /* Venues */
+        'vn.eyebrow':       'સ્થળની માહિતી',
+        'vn.title':         'પ્રસંગ સ્થળો',
+        'vn.kabir.events':  'હલ્દી · ડીજે નાઈટ · વરયાત્રા',
+        'vn.kabir.name':    'કબીર નગર',
+        'vn.kabir.addr':    'ફીડર રોડ, બીલીમોરા',
+        'vn.jalaram.events':'ગ્રહશાંતિ · ભોજન',
+        'vn.jalaram.name':  'જલારામ હૉલ',
+        'vn.jalaram.addr':  'સોમનાથ રોડ, બીલીમોરા',
+        'vn.open':          'નકશામાં જુઓ',
+        'vn.open.kabir':    ': કબીર નગર (નવા ટૅબમાં ખૂલશે)',
+        'vn.open.jalaram':  ': જલારામ હૉલ (નવા ટૅબમાં ખૂલશે)',
+        'map.town':         'બીલીમોરા',
+        'vn.map':           'બીલીમોરાનો ચિત્રાત્મક નકશો, જેમાં કબીર નગર અને જલારામ હૉલ દર્શાવેલ છે',
+
+        /* Gallery */
+        'gl.eyebrow':       'યાદગાર પળો',
+        'gl.title':         'ફોટો ગેલેરી',
+        'gl.alt1':          'દરિયાકિનારે એકબીજા સામે સ્મિત કરતાં રૂતુલ અને ભૂમિકા, પાછળ નીચો સૂરજ',
+        'gl.alt2':          'દરિયાકિનારે સાથે ઊભેલાં રૂતુલ અને ભૂમિકા',
+
+        /* RSVP */
+        'rs.eyebrow':       'કૃપા કરી ૧૫ જાન્યુઆરી ૨૦૨૭ સુધીમાં જણાવશો',
+        'rs.title':         'હાજરીની જાણ',
+        'rs.lead':          'આપ પધારી શકશો કે નહીં તે જણાવશો, જેથી અમે ઉજવણીની (અને બેઠક વ્યવસ્થાની!) તૈયારી કરી શકીએ.',
+        'rs.name':          'આપનું નામ',
+        'rs.name.title':    'કૃપા કરી આપનું નામ લખો',
+        'rs.name.placeholder':'દા.ત. પ્રિયા પટેલ',
+        'rs.join':          'શું આપ પધારશો?',
+        'rs.yes':           'હા, જરૂર આવીશ',
+        'rs.no':            'માફ કરશો, આવી શકીશ નહીં',
+        'rs.guests':        'મહેમાનોની સંખ્યા',
+        'rs.guests.hint':   '(આપ સહિત)',
+        'rs.msg':           'નવદંપતી માટે શુભેચ્છા સંદેશ',
+        'rs.msg.hint':      '(વૈકલ્પિક)',
+        'rs.msg.placeholder':'આશીર્વાદ, શુભેચ્છા, ભોજન સંબંધી જરૂરિયાત…',
+        'rs.submit':        'WhatsApp પર જવાબ આપો',
+        'rs.note':          'આપનો જવાબ તૈયાર સાથે WhatsApp ખૂલશે – ફક્ત Send દબાવો. આ પેજ પર કોઈ માહિતી સાચવવામાં આવતી નથી.',
+        'val.name':         'કૃપા કરી આપનું નામ લખો.',
+        'val.choice':       'કૃપા કરી એક વિકલ્પ પસંદ કરો.',
+
+        /* Footer */
+        'ft.thanks':        'અમારી ખુશીમાં સહભાગી થવા બદલ આપનો આભાર.',
+        'ft.sign':          'રૂતુલ & ભૂમિકા',
+        'ft.small':         'આ હેશટૅગ સાથે આપના ફોટા શેર કરજો, જેથી દરેક પળ ફરી માણી શકીએ.',
+
+        /* Built by JavaScript */
+        'js.status':        'WhatsApp ખૂલી રહ્યું છે… જવાબ મોકલવા ત્યાં Send દબાવો.',
+        'wa.title':         'રૂતુલ & ભૂમિકાના લગ્ન માટે જવાબ 💍',
+        'wa.name':          'નામ: ',
+        'wa.attending':     'હાજરી: ',
+        'wa.yes':           'હા, જરૂર આવીશ! 🎉',
+        'wa.no':            'માફ કરશો, આવી શકીશ નહીં 🙏',
+        'wa.guests':        'મહેમાનો: ',
+        'wa.message':       'સંદેશ: '
+      }
+    };
+
+    (function () {
+      'use strict';
+
+      /* ---------- Language helpers ---------- */
+      let lang = 'en';
+      const GU_DIGITS = '૦૧૨૩૪૫૬૭૮૯';
+      // Gujarati numerals when Gujarati is selected
+      const digits = function (value) {
+        return lang === 'gu' ? String(value).replace(/\d/g, function (d) { return GU_DIGITS[d]; }) : String(value);
+      };
+      // Text built by JavaScript, in the current language
+      const t = function (key) {
+        const table = TRANSLATIONS[lang] || {};
+        return key in table ? table[key] : TRANSLATIONS.en[key];
+      };
+
+      /* ---------- Countdown ---------- */
+      let updateCountdown = function () {};
+      const timer = document.getElementById('timer');
+      if (timer) {
+        const target = new Date(CONFIG.weddingDate).getTime();
+        const done = document.getElementById('countdown-done');
+        const out = {};
+        timer.querySelectorAll('[data-unit]').forEach(function (el) { out[el.dataset.unit] = el; });
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        let intervalId;
+
+        updateCountdown = function () {
+          const diff = target - Date.now();
+          if (diff <= 0) {                      // the big day has arrived
+            timer.hidden = true;
+            done.hidden = false;
+            clearInterval(intervalId);
+            return;
+          }
+          const s = Math.floor(diff / 1000);
+          out.days.textContent    = digits(Math.floor(s / 86400));
+          out.hours.textContent   = digits(pad(Math.floor((s % 86400) / 3600)));
+          out.minutes.textContent = digits(pad(Math.floor((s % 3600) / 60)));
+          out.seconds.textContent = digits(pad(s % 60));
+        };
+
+        intervalId = setInterval(updateCountdown, 1000);
+        updateCountdown();
+      }
+
+      /* ---------- Reveal sections on scroll ----------
+         The hidden starting state only exists in CSS for people who allow
+         motion, so with reduced motion everything is simply visible. */
+      const revealEls = document.querySelectorAll('.reveal');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+        revealEls.forEach(function (el) { observer.observe(el); });
+      }
+
+      /* ---------- RSVP via WhatsApp ---------- */
+      const form = document.getElementById('rsvp-form');
+      const status = document.getElementById('rsvp-status');
+      if (form) {
+        const guests = document.getElementById('guest-count');
+        const radios = form.querySelectorAll('input[name="attending"]');
+
+        // Guest count doesn't apply when someone declines
+        form.addEventListener('change', function (e) {
+          if (e.target.name === 'attending') {
+            guests.disabled = (e.target.value === 'no');
+            radios.forEach(function (r) { r.setCustomValidity(''); });
+          }
+        });
+
+        // Gujarati wording for the browser's "please fill in" messages
+        form.addEventListener('invalid', function (e) {
+          if (lang !== 'gu') return;
+          e.target.setCustomValidity(e.target.type === 'radio' ? t('val.choice') : t('val.name'));
+        }, true);
+        form.addEventListener('input', function (e) { e.target.setCustomValidity(''); });
+
+        // The browser checks required fields before this runs
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const data = new FormData(form);
+          const name = String(data.get('name') || '').trim();
+          const attending = data.get('attending') === 'yes';
+          const message = String(data.get('message') || '').trim();
+
+          const lines = [
+            t('wa.title'),
+            '',
+            t('wa.name') + name,
+            t('wa.attending') + (attending ? t('wa.yes') : t('wa.no'))
+          ];
+          if (attending) lines.push(t('wa.guests') + digits(data.get('guests')));
+          if (message) lines.push(t('wa.message') + message);
+
+          const number = CONFIG.whatsappNumber.replace(/\D/g, '');
+          const url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n'));
+
+          status.textContent = t('js.status');
+
+          // New tab where possible; otherwise (e.g. in-app browsers) go straight there
+          const win = window.open(url, '_blank');
+          if (win) { win.opener = null; } else { window.location.href = url; }
+        });
+      }
+
+      /* ---------- Background music ----------
+         Starts only when the guest taps the button. It pauses while the
+         page is in the background and carries on when they come back. */
+      const musicBtn = document.getElementById('music-btn');
+      const music = document.getElementById('bg-music');
+      if (musicBtn && music) {
+        let resumeOnReturn = false;
+
+        const showState = function () {
+          musicBtn.setAttribute('aria-pressed', String(!music.paused));
+        };
+        music.addEventListener('play', showState);
+        music.addEventListener('pause', showState);
+        music.addEventListener('error', function () {   // e.g. file missing
+          musicBtn.hidden = true;
+        });
+
+        musicBtn.addEventListener('click', function () {
+          musicBtn.classList.remove('is-hinting');
+          if (music.paused) {
+            music.volume = 0.6;
+            const playing = music.play();
+            if (playing && playing.catch) playing.catch(showState);
+          } else {
+            music.pause();
+          }
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            resumeOnReturn = !music.paused;
+            music.pause();
+          } else if (resumeOnReturn) {
+            music.play().catch(showState);
+          }
+        });
+      }
+
+      /* ---------- Language switch ---------- */
+      const textEls = document.querySelectorAll('[data-i18n]');
+      const attrEls = document.querySelectorAll('[data-i18n-attr]');
+      const switchButtons = document.querySelectorAll('.lang-switch [data-lang]');
+      const englishTitle = document.title;
+      const englishText = new Map();   // element -> its original English HTML
+      const englishAttrs = new Map();  // element -> { attribute: English value }
+
+      // "placeholder:key; title:key"  ->  [['placeholder','key'], ['title','key']]
+      const attrPairs = function (el) {
+        return el.dataset.i18nAttr.split(';')
+          .map(function (pair) { return pair.split(':').map(function (x) { return x.trim(); }); })
+          .filter(function (pair) { return pair.length === 2 && pair[0]; });
+      };
+
+      textEls.forEach(function (el) { englishText.set(el, el.innerHTML); });
+      attrEls.forEach(function (el) {
+        const saved = {};
+        attrPairs(el).forEach(function (pair) { saved[pair[0]] = el.getAttribute(pair[0]); });
+        englishAttrs.set(el, saved);
+      });
+
+      function setLanguage(next) {
+        lang = (next === 'gu') ? 'gu' : 'en';
+        const gu = (lang === 'gu') ? TRANSLATIONS.gu : {};
+
+        document.documentElement.lang = (lang === 'gu') ? 'gu' : 'en-IN';
+        document.title = gu['doc.title'] || englishTitle;
+
+        textEls.forEach(function (el) {
+          const key = el.dataset.i18n;
+          el.innerHTML = (key in gu) ? gu[key] : englishText.get(el);
+        });
+        attrEls.forEach(function (el) {
+          const saved = englishAttrs.get(el);
+          attrPairs(el).forEach(function (pair) {
+            el.setAttribute(pair[0], (pair[1] in gu) ? gu[pair[1]] : saved[pair[0]]);
+          });
+        });
+
+        // Guest-count numbers, countdown digits, leftover messages
+        document.querySelectorAll('#guest-count option').forEach(function (o) { o.textContent = digits(o.value); });
+        if (form) form.querySelectorAll('input, select, textarea').forEach(function (f) { f.setCustomValidity(''); });
+        if (status) status.textContent = '';
+        updateCountdown();
+
+        switchButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+      }
+
+      function initialLanguage() {
+        const fromLink = new URLSearchParams(window.location.search).get('lang');
+        if (fromLink === 'gu' || fromLink === 'en') return fromLink;
+        try {
+          const saved = localStorage.getItem('invite-language');
+          if (saved === 'gu' || saved === 'en') return saved;
+        } catch (err) { /* storage can be blocked in some in-app browsers */ }
+        return CONFIG.defaultLanguage;
+      }
+
+      switchButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setLanguage(button.dataset.lang);
+          try { localStorage.setItem('invite-language', lang); } catch (err) { /* ignore */ }
+        });
+      });
+
+      setLanguage(initialLanguage());
+    })();
+  </script>
+</body>
+</html>
