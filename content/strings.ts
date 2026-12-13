@@ -10,10 +10,10 @@ const en = {
   meta: {
     title: "Rutul & Bhumika · 29 January 2027",
     description:
-      "Rutul and Bhumika are getting married on Friday, 29 January 2027. Join us for Haldi, DJ night, Grah shanti, lunch and the Varyatra. RSVP inside.",
+      "Rutul and Bhumika are getting married on Friday, 29 January 2027. Join us for Haldi, DJ night, Grah shanti, lunch and the Varyatra.",
     ogTitle: "Rutul & Bhumika are getting married 💍",
     ogDescription:
-      "Friday, 29 January 2027. Three days of celebration – we would love you there. Tap to view the invitation and RSVP.",
+      "Friday, 29 January 2027. Three days of celebration – we would love you there. Tap to view the invitation.",
     ogImageAlt: "Wedding invitation for Rutul and Bhumika, 29 January 2027",
   },
   skip: "Skip to main content",
@@ -73,39 +73,6 @@ const en = {
     photo2: "Rutul and Bhumika standing together barefoot on the beach",
   },
 
-  rsvp: {
-    eyebrow: "Kindly reply by 15 January 2027",
-    title: "RSVP",
-    lead: "We would love to know if you can join us, so we can plan the celebrations (and the seating!).",
-    name: "Your name",
-    namePlaceholder: "e.g. Priya Sharma",
-    joining: "Will you be joining us?",
-    yes: "Joyfully accepts",
-    no: "Regretfully declines",
-    guests: "Number of guests",
-    guestsHint: "(including you)",
-    message: "A message for the couple",
-    messageHint: "(optional)",
-    messagePlaceholder: "Blessings, song requests, dietary needs…",
-    submit: "Reply on WhatsApp",
-    note: "Opens WhatsApp with your reply ready – just tap send. Nothing is saved on this page.",
-    status: "Opening WhatsApp… tap send there to confirm your reply.",
-    // Browser warnings ("" = use the browser's own wording)
-    needName: "",
-    needChoice: "",
-  },
-
-  /** The WhatsApp message a guest sends. */
-  whatsapp: {
-    title: "RSVP for Rutul & Bhumika’s wedding 💍",
-    name: "Name: ",
-    attending: "Attending: ",
-    yes: "Yes, joyfully! 🎉",
-    no: "Sadly, I can’t make it 🙏",
-    guests: "Guests: ",
-    message: "Message: ",
-  },
-
   footer: {
     thanks: "Thank you for being part of our story.",
     signature: "Rutul & Bhumika",
@@ -121,7 +88,7 @@ const gu: Strings = {
     description:
       "રૂતુલ અને ભૂમિકાના શુભ લગ્ન શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭ના રોજ છે. હલ્દી, ડીજે નાઈટ, ગ્રહશાંતિ, ભોજન અને વરયાત્રામાં પધારશો.",
     ogTitle: "રૂતુલ & ભૂમિકાના શુભ લગ્ન 💍",
-    ogDescription: "શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭. આમંત્રણ જોવા અને જવાબ આપવા ટૅપ કરો.",
+    ogDescription: "શુક્રવાર, ૨૯ જાન્યુઆરી ૨૦૨૭. આમંત્રણ જોવા ટૅપ કરો.",
     ogImageAlt: "રૂતુલ અને ભૂમિકાના લગ્નનું આમંત્રણ, ૨૯ જાન્યુઆરી ૨૦૨૭",
   },
   skip: "મુખ્ય માહિતી પર જાઓ",
@@ -179,37 +146,6 @@ const gu: Strings = {
     title: "ફોટો ગેલેરી",
     photo1: "દરિયાકિનારે એકબીજા સામે સ્મિત કરતાં રૂતુલ અને ભૂમિકા, પાછળ નીચો સૂરજ",
     photo2: "દરિયાકિનારે સાથે ઊભેલાં રૂતુલ અને ભૂમિકા",
-  },
-
-  rsvp: {
-    eyebrow: "કૃપા કરી ૧૫ જાન્યુઆરી ૨૦૨૭ સુધીમાં જણાવશો",
-    title: "હાજરીની જાણ",
-    lead: "આપ પધારી શકશો કે નહીં તે જણાવશો, જેથી અમે ઉજવણીની (અને બેઠક વ્યવસ્થાની!) તૈયારી કરી શકીએ.",
-    name: "આપનું નામ",
-    namePlaceholder: "દા.ત. પ્રિયા પટેલ",
-    joining: "શું આપ પધારશો?",
-    yes: "હા, જરૂર આવીશ",
-    no: "માફ કરશો, આવી શકીશ નહીં",
-    guests: "મહેમાનોની સંખ્યા",
-    guestsHint: "(આપ સહિત)",
-    message: "નવદંપતી માટે શુભેચ્છા સંદેશ",
-    messageHint: "(વૈકલ્પિક)",
-    messagePlaceholder: "આશીર્વાદ, શુભેચ્છા, ભોજન સંબંધી જરૂરિયાત…",
-    submit: "WhatsApp પર જવાબ આપો",
-    note: "આપનો જવાબ તૈયાર સાથે WhatsApp ખૂલશે – ફક્ત Send દબાવો. આ પેજ પર કોઈ માહિતી સાચવવામાં આવતી નથી.",
-    status: "WhatsApp ખૂલી રહ્યું છે… જવાબ મોકલવા ત્યાં Send દબાવો.",
-    needName: "કૃપા કરી આપનું નામ લખો.",
-    needChoice: "કૃપા કરી એક વિકલ્પ પસંદ કરો.",
-  },
-
-  whatsapp: {
-    title: "રૂતુલ & ભૂમિકાના લગ્ન માટે જવાબ 💍",
-    name: "નામ: ",
-    attending: "હાજરી: ",
-    yes: "હા, જરૂર આવીશ! 🎉",
-    no: "માફ કરશો, આવી શકીશ નહીં 🙏",
-    guests: "મહેમાનો: ",
-    message: "સંદેશ: ",
   },
 
   footer: {

@@ -6,11 +6,6 @@
  *  for guests anywhere in the world. */
 export const WEDDING_DATE = "2027-01-29T00:00:00+05:30";
 
-/** WhatsApp number that receives RSVPs: country code + number, digits only,
- *  e.g. "919876543210". Leave empty ("") and WhatsApp asks the guest which
- *  chat to send the reply to. */
-export const WHATSAPP_NUMBER = "";
-
 /** Background music (file in /public). Plays only after a guest taps the button. */
 export const MUSIC_SRC = "/music.mp3";
 

@@ -29,7 +29,7 @@ Environment Variables, then redeploy.
 
 | What | File |
 |---|---|
-| Wedding date (countdown), WhatsApp number, map links, hashtag, music file | `content/config.ts` |
+| Wedding date (countdown), map links, hashtag, music file | `content/config.ts` |
 | All page text, in English and Gujarati | `content/strings.ts` |
 | Events (name, date, time, venue, description) | `content/events.ts` |
 | Photos | `assets/` + `components/Gallery.tsx` |
@@ -38,13 +38,10 @@ Environment Variables, then redeploy.
 | Colours, sizes, layout | `app/globals.css` (design tokens at the top) |
 | Fonts | `app/[lang]/layout.tsx` |
 
-**Before sharing:** set `WHATSAPP_NUMBER` in `content/config.ts` (country code + number, digits
-only, e.g. `919876543210`) so RSVPs come straight to you.
-
 ## How it is built
 
 - `app/[lang]/` – one route that builds both languages; `next.config.ts` serves English at `/`.
-- `components/` – one file per section (Cover, Countdown, Events, Venues, Gallery, Rsvp, Footer),
+- `components/` – one file per section (Cover, Countdown, Events, Venues, Gallery, Footer),
   plus the cover art (`HeroArt.tsx`), ornaments, map, language switch and music button.
 - The cover ("royal maroon & gold foil", `Cover.tsx`) is layered: a burgundy damask wall → a gold-framed
   arch (`HeroArt.tsx`) → a gold Ganesh crest with "Shree Ganeshay Namah" above the gold-foil names → brass lanterns in front, all
@@ -53,7 +50,7 @@ only, e.g. `919876543210`) so RSVPs come straight to you.
   so it stays smooth on phones; browsers without support, and visitors who prefer reduced motion,
   see a still scene.
 - The rest of the page carries the cover's look. Ivory sections sit on a faint gold damask, with a gold
-  lotus above each title. The countdown, event cards and RSVP card are burgundy panels in a double gold
+  lotus above each title. The countdown and event cards are burgundy panels in a double gold
   line, with gold-foil headings. Venues and the footer are burgundy damask bands with scalloped edges.
   Gallery photos sit in the cover's arch, and buttons are gold foil.
 - The ornaments in `public/hero/` (crest, lantern, corners, pattern, paper, finial, edges, lotus) are static SVGs,

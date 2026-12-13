@@ -11,7 +11,6 @@ import Countdown from "./Countdown";
 import Events from "./Events";
 import Venues from "./Venues";
 import Gallery from "./Gallery";
-import Rsvp from "./Rsvp";
 import Footer from "./Footer";
 import type { Lang } from "@/content/i18n";
 
@@ -57,7 +56,6 @@ function Page() {
         <Events />
         <Venues />
         <Gallery />
-        <Rsvp />
       </main>
       <Footer />
     </>

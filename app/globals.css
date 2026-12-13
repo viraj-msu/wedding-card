@@ -10,10 +10,9 @@
    6. Events timeline
    7. Venues
    8. Gallery
-   9. RSVP
-   10. Footer
-   11. Language switch, music button & Gujarati typography
-   12. Motion (all animation lives here, behind prefers-reduced-motion)
+   9. Footer
+   10. Language switch, music button & Gujarati typography
+   11. Motion (all animation lives here, behind prefers-reduced-motion)
    Breakpoints: mobile first -> 768px (tablet) -> 1200px (desktop)
    ============================================================== */
 
@@ -142,11 +141,9 @@ main { background: url("/hero/paper.svg") center top / 72px 108px, var(--paper);
 }
 .section--wine::after { top: 100%; bottom: auto; transform: scaleY(-1); }
 
-/* Burgundy panels in a double gold line: countdown units, event cards,
-   the RSVP card */
+/* Burgundy panels in a double gold line: countdown units, event cards */
 .unit,
-.event-card,
-.rsvp-card {
+.event-card {
   position: relative;
   color: var(--on-wine);
   background:
@@ -157,8 +154,7 @@ main { background: url("/hero/paper.svg") center top / 72px 108px, var(--paper);
   box-shadow: var(--panel-shadow);
 }
 .unit::before,
-.event-card::before,
-.rsvp-card::before {
+.event-card::before {
   content: "";
   position: absolute;
   inset: 5px;
@@ -168,18 +164,18 @@ main { background: url("/hero/paper.svg") center top / 72px 108px, var(--paper);
 }
 
 /* Text on burgundy: gold labels, gold links, a gold focus ring */
-:is(.section--wine, .unit, .event-card, .rsvp-card, .site-footer) .eyebrow { color: var(--on-wine-gold); }
-:is(.section--wine, .event-card, .rsvp-card) .lead { color: var(--on-wine-soft); }
-:is(.event-card, .rsvp-card, .site-footer) a:not(.btn) { color: #f3dc98; }
-:is(.cover, .section--wine, .event-card, .rsvp-card, .site-footer) :focus-visible { outline-color: var(--focus-on-wine); }
+:is(.section--wine, .unit, .event-card, .site-footer) .eyebrow { color: var(--on-wine-gold); }
+:is(.section--wine, .event-card) .lead { color: var(--on-wine-soft); }
+:is(.event-card, .site-footer) a:not(.btn) { color: #f3dc98; }
+:is(.cover, .section--wine, .event-card, .site-footer) :focus-visible { outline-color: var(--focus-on-wine); }
 
 /* Gold foil: the cover's metallic gradient clipped to the letters, for
    headings on burgundy (the padding leaves room for script swashes) */
-:is(.section--wine .section-title, .rsvp-card .section-title, .event-title, .venue-name, .unit-num, .signature) {
+:is(.section--wine .section-title, .event-title, .venue-name, .unit-num, .signature) {
   color: #e2bf6a;                 /* used where gold-foil text isn't supported */
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  :is(.section--wine .section-title, .rsvp-card .section-title, .event-title, .venue-name, .unit-num, .signature) {
+  :is(.section--wine .section-title, .event-title, .venue-name, .unit-num, .signature) {
     padding-block: 0.08em;
     background: var(--foil);
     -webkit-background-clip: text;
@@ -770,95 +766,7 @@ html[lang="gu"] .lx-invocation { font-size: 0.95rem; letter-spacing: 0.04em; tex
   pointer-events: none;
 }
 
-/* ---------- 9. RSVP (a burgundy card with the cover's gold corners) ---------- */
-.rsvp-card {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 3.25rem 1.35rem 2.25rem;
-}
-.rsvp-card .section-head { margin-bottom: 2rem; }
-.rsvp-corner {
-  --c: clamp(3.75rem, 15vw, 5.5rem);
-  position: absolute;
-  width: var(--c);
-  height: auto;
-  pointer-events: none;
-  /* the flourish's corner point (14,14 of 160) sits on the inner gold line */
-  --at: calc(5px - var(--c) * 0.0875);
-}
-.rsvp-corner--tl { top: var(--at); left: var(--at); }
-.rsvp-corner--tr { top: var(--at); right: var(--at); transform: scaleX(-1); }
-.rsvp-corner--bl { bottom: var(--at); left: var(--at); transform: scaleY(-1); }
-.rsvp-corner--br { bottom: var(--at); right: var(--at); transform: scale(-1, -1); }
-
-.field {
-  margin: 0 0 1.4rem;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-.field > label,
-.field > legend {
-  display: block;
-  margin-bottom: 0.4rem;
-  padding: 0;
-  font-weight: 500;
-  color: #f6ead2;
-}
-.hint { font-weight: 400; font-style: italic; color: var(--on-wine-gold); }
-
-.field input[type="text"],
-.field select,
-.field textarea {
-  display: block;
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.7rem 0.9rem;
-  font: inherit;
-  color: var(--maroon);
-  background: #fffaf2;
-  border: 1px solid #c9a04f;
-  border-radius: 0.4rem;
-}
-.field textarea { min-height: 7rem; resize: vertical; }
-.field ::placeholder { color: #7c5c61; opacity: 1; }
-.field select:disabled { opacity: 0.55; cursor: not-allowed; }
-
-.choices { display: grid; gap: 0.6rem; }
-.choice {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid rgba(212, 174, 95, 0.6);
-  border-radius: 0.4rem;
-  background: rgba(255, 246, 228, 0.05);
-  cursor: pointer;
-}
-.choice input {
-  width: 1.2rem; height: 1.2rem;
-  margin: 0;
-  accent-color: #d4ae5f;
-}
-.choice:has(input:checked) { border-color: #f1d488; background: rgba(212, 174, 95, 0.2); }
-.choice:has(input:focus-visible) { outline: 3px solid var(--focus-on-wine); outline-offset: 3px; }
-
-.rsvp-actions { text-align: center; margin-top: 2rem; }
-.rsvp-actions .btn { width: 100%; }
-.form-note {
-  margin: 0.85rem 0 0;
-  font-size: 0.95rem;
-  color: var(--on-wine-soft);
-}
-.form-status {
-  margin: 0.75rem 0 0;
-  font-weight: 500;
-  color: #f3dc98;
-}
-.form-status:empty { display: none; }
-
-/* ---------- 10. Footer (burgundy damask with a scalloped top) ---------- */
+/* ---------- 9. Footer (burgundy damask with a scalloped top) ---------- */
 .site-footer {
   padding: 4.5rem 1.5rem 3.5rem;
   text-align: center;
@@ -886,7 +794,7 @@ html[lang="gu"] .lx-invocation { font-size: 0.95rem; letter-spacing: 0.04em; tex
 }
 .footer-small { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--on-wine-soft); }
 
-/* ---------- 11. Floating buttons & Gujarati typography ---------- */
+/* ---------- 10. Floating buttons & Gujarati typography ---------- */
 /* Floating round buttons: language top-right, music bottom-right.
    Shown only when JavaScript is running (they need it to work). */
 .fab {
@@ -939,7 +847,7 @@ html[lang="gu"] .lx-invocation { font-size: 0.95rem; letter-spacing: 0.04em; tex
    like printed wedding cards) for names and headings; Anek Gujarati is
    the reading font.
    Italics and wide letter spacing are turned off because they distort
-   Gujarati letters. Latin words (e.g. "WhatsApp") stay in EB Garamond. */
+   Gujarati letters. Latin words stay in EB Garamond. */
 html[lang="gu"] body { font-family: var(--font-gu-text); }
 html[lang="gu"] :is(.names, .section-title, .event-title, .venue-name, .signature, .countdown-done) {
   font-family: var(--font-gu-display);
@@ -957,7 +865,7 @@ html[lang="gu"] :is(.eyebrow, .cover-date, .scroll-hint, .unit-label, .event-det
 html[lang="gu"] :is(.eyebrow, .unit-label, .event-details dt) { font-size: 0.9rem; font-weight: 500; }
 html[lang="gu"] .cover-date { font-weight: 500; }
 html[lang="gu"] .unit-num { font-family: var(--font-gu-text); font-weight: 600; }
-html[lang="gu"] :is(.invite-line, .countdown-when, .event-blurb, .hint, .thanks) { font-style: normal; }
+html[lang="gu"] :is(.invite-line, .countdown-when, .event-blurb, .thanks) { font-style: normal; }
 
 /* Keep short lines from ending with a single stranded word */
 :is(.eyebrow, .lead, .invite-line, .countdown-when) { text-wrap: balance; }
@@ -996,9 +904,6 @@ html[lang="gu"] :is(.invite-line, .countdown-when, .event-blurb, .hint, .thanks)
   .gallery { grid-template-columns: 1fr 1fr; max-width: 40rem; gap: 3rem; }
   .gallery li:nth-child(2) { margin-top: 3rem; } /* gentle stagger */
 
-  .rsvp-card { padding: 3.75rem 3.25rem 2.75rem; }
-  .choices { grid-template-columns: 1fr 1fr; }
-  .rsvp-actions .btn { width: auto; }
 }
 
 /* ---------- Wide: 900px and up – a wider arch, lanterns either side ---------- */
@@ -1037,7 +942,7 @@ html[lang="gu"] :is(.invite-line, .countdown-when, .event-blurb, .hint, .thanks)
   .event + .event { margin-top: -6rem; }
 }
 
-/* ---------- 12. Motion ----------
+/* ---------- 11. Motion ----------
    Every animation and transition is defined ONLY for people who
    have not asked their device to reduce motion. */
 @media (prefers-reduced-motion: no-preference) {
